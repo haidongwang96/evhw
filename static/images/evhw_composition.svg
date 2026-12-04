@@ -1,0 +1,483 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="591.424471pt" height="472.484062pt" viewBox="0 0 591.424471 472.484062" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-06T18:03:58.312121</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 472.484062 
+L 591.424471 472.484062 
+L 591.424471 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 215.405579 60.520149 
+C 208.932776 52.038861 200.5895 45.164321 191.026857 40.433015 
+C 181.464214 35.701709 170.937602 33.24 160.268516 33.24 
+L 160.268516 60.78 
+C 166.701347 60.78 173.048275 62.264265 178.813986 65.116965 
+C 184.579698 67.969664 189.610202 72.114608 193.512921 77.228325 
+z
+" style="fill: #5389b4; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 217.583461 141.661575 
+C 225.787627 129.623624 229.994412 115.301556 229.603545 100.739008 
+C 229.212678 86.17646 224.243678 72.100675 215.405579 60.520149 
+L 193.512921 77.228325 
+C 198.841775 84.210701 201.83779 92.697572 202.07346 101.477931 
+C 202.30913 110.258291 199.772685 118.893656 194.826056 126.151832 
+z
+" style="fill: #e3aa50; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 97.602211 132.327831 
+C 102.835349 143.359292 110.889752 152.815796 120.947966 159.737588 
+C 131.00618 166.65938 142.716015 170.804092 154.889022 171.751071 
+C 167.062029 172.69805 179.271968 170.414138 190.279634 165.131131 
+C 201.2873 159.848125 210.707258 151.75101 217.583461 141.661575 
+L 194.826056 126.151832 
+C 190.68011 132.235168 185.00043 137.117252 178.363455 140.302594 
+C 171.72648 143.487936 164.364604 144.865001 157.024997 144.294028 
+C 149.68539 143.723056 142.625048 141.224038 136.560537 137.050605 
+C 130.496026 132.877171 125.639695 127.175455 122.48442 120.524133 
+z
+" style="fill: #8176ad; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 93.857989 122.611285 
+C 94.359234 124.274743 94.922802 125.918782 95.5475 127.539922 
+C 96.172198 129.161062 96.857585 130.758158 97.602211 132.327831 
+L 122.48442 120.524133 
+C 122.035455 119.577713 121.622206 118.614758 121.24555 117.637306 
+C 120.868894 116.659854 120.529096 115.668595 120.226874 114.665628 
+z
+" style="fill: #71ab92; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 160.268522 33.24 
+C 149.449201 33.239999 138.778473 35.771523 129.112143 40.63154 
+C 119.445814 45.491557 111.049397 52.546572 104.596297 61.230764 
+C 98.143197 69.914957 93.810667 79.989788 91.946182 90.647246 
+C 90.081697 101.304703 90.73647 112.252046 93.857989 122.611285 
+L 120.226874 114.665628 
+C 118.344783 108.419616 117.949993 101.819012 119.074167 95.393192 
+C 120.198342 88.967372 122.810603 82.892842 126.701443 77.656784 
+C 130.592282 72.420727 135.654828 68.166968 141.483056 65.236664 
+C 147.311284 62.306359 153.745106 60.779999 160.26852 60.78 
+z
+" style="fill: #c87575; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="184.875189" y="55.211881" transform="rotate(-0 184.875189 55.211881)">14.6%</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="215.736539" y="103.456675" transform="rotate(-0 215.736539 103.456675)">19.9%</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="155.964921" y="160.266326" transform="rotate(-0 155.964921 160.266326)">33.4%</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="108.491703" y="124.897406" transform="rotate(-0 108.491703 124.897406)">2.4%</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="115.730741" y="71.85008" transform="rotate(-0 115.730741 71.85008)">29.7%</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #243746" x="160.268516" y="101.83125" transform="rotate(-0 160.268516 101.83125)">69,074</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #65717b" x="160.268516" y="112.733437" transform="rotate(-0 160.268516 112.733437)">frames</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle" x="160.268516" y="217.066359" transform="rotate(-0 160.268516 217.066359)">(a) Scenario composition</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 231.747934 32.662142 
+L 194.87165 32.662142 
+L 191.689227 39.094271 
+" style="fill: none; stroke: #5389b4; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(235.748516 25.389861)">Heavy</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(235.748516 34.974407)">Daytime</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(235.748516 44.558954)">10,102</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 231.753399 100.681305 
+L 231.091079 100.699082 
+" style="fill: none; stroke: #e3aa50; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(235.748516 93.267306)">Heavy</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(235.748516 102.851853)">Dusk</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(235.748516 112.369993)">13,743</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 88.785107 180.394955 
+L 154.216585 180.394955 
+L 154.773176 173.240215 
+" style="fill: none; stroke: #8176ad; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(55.091641 173.122674)">Heavy</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(21.043828 182.707221)">Nighttime-Lit</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(51.989141 192.291768)">23,091</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 88.733073 130.165827 
+L 94.154534 128.076694 
+" style="fill: none; stroke: #71ab92; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(51.831094 123.451537)">Sparse</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(45.121406 132.969678)">Daytime</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(57.903281 142.554225)">1,652</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 88.786032 56.05961 
+L 97.63727 56.05961 
+L 103.397416 60.339893 
+" style="fill: none; stroke: #c87575; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(51.831094 48.853735)">Sparse</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(10.8 58.371875)">Nighttime-Dark</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(51.989141 67.956422)">20,486</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_12">
+    <path d="M 487.097523 50.422167 
+C 480.825575 44.929148 473.614287 40.611727 465.810387 37.677492 
+C 458.006487 34.743257 449.737085 33.24 441.399783 33.24 
+L 441.399783 60.78 
+C 446.426686 60.78 451.412649 61.686375 456.117941 63.455547 
+C 460.823234 65.224718 465.171216 67.827869 468.952832 71.139836 
+z
+" style="fill: #5389b4; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 509.829626 113.921049 
+C 511.755877 102.277868 510.67904 90.333448 506.701416 79.222525 
+C 502.723793 68.111602 495.975461 58.197533 487.097523 50.422167 
+L 468.952832 71.139836 
+C 474.305707 75.827924 478.374554 81.805525 480.772827 88.504758 
+C 483.1711 95.203991 483.820369 102.405773 482.658953 109.425927 
+z
+" style="fill: #e3aa50; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 417.677274 167.777083 
+C 427.25247 171.262168 437.479059 172.594769 447.627611 171.679836 
+C 457.776162 170.764903 467.599512 167.624719 476.39699 162.483262 
+C 485.194469 157.341806 492.751817 150.324296 498.529993 141.93127 
+C 504.308168 133.538243 508.166446 123.97411 509.829626 113.921049 
+L 482.658953 109.425927 
+C 481.656153 115.487331 479.329839 121.253941 475.845939 126.314442 
+C 472.362039 131.374943 467.805403 135.606089 462.501041 138.706085 
+C 457.196678 141.80608 451.273777 143.699427 445.154797 144.251078 
+C 439.035817 144.802729 432.869785 143.999248 427.096505 141.897947 
+z
+" style="fill: #8176ad; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 405.771126 162.109733 
+C 407.65992 163.24056 409.601481 164.280823 411.589215 165.226988 
+C 413.576949 166.173153 415.608602 167.024148 417.677274 167.777083 
+L 427.096505 141.897947 
+C 425.849218 141.443972 424.624251 140.930872 423.425764 140.36039 
+C 422.227278 139.789908 421.05663 139.162691 419.917799 138.480869 
+z
+" style="fill: #71ab92; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 441.399777 33.24 
+C 426.228173 33.240001 411.467673 38.217891 399.39469 47.405963 
+C 387.321707 56.594034 378.590523 69.494351 374.547689 84.117383 
+C 370.504856 98.740415 371.369469 114.293685 377.008186 128.378515 
+C 382.646903 142.463345 392.75414 154.316425 405.771126 162.109733 
+L 419.917799 138.480869 
+C 412.069322 133.781962 405.975253 126.635252 402.575438 118.142928 
+C 399.175623 109.650604 398.654312 100.272897 401.091903 91.456069 
+C 403.529494 82.639241 408.793885 74.861109 416.073183 69.321242 
+C 423.352481 63.781376 432.252195 60.780001 441.399779 60.78 
+z
+" style="fill: #c87575; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_3"/>
+   <g id="matplotlib.axis_4"/>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="460.928266" y="53.007462" transform="rotate(-0 460.928266 53.007462)">11.4%</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="493.64109" y="86.243489" transform="rotate(-0 493.64109 86.243489)">16.2%</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="469.397549" y="152.852078" transform="rotate(-0 469.397549 152.852078)">27.9%</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="417.551329" y="155.047059" transform="rotate(-0 417.551329 155.047059)">3.0%</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="387.918108" y="90.159375" transform="rotate(-0 387.918108 90.159375)">41.4%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #243746" x="441.399783" y="101.83125" transform="rotate(-0 441.399783 101.83125)">297</text>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #65717b" x="441.399783" y="112.733437" transform="rotate(-0 441.399783 112.733437)">sequences</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle" x="441.399783" y="217.066359" transform="rotate(-0 441.399783 217.066359)">(b) Sequence distribution</text>
+   </g>
+   <g id="patch_17">
+    <path d="M 512.873624 29.562179 
+L 468.861712 29.562179 
+L 466.33606 36.279409 
+" style="fill: none; stroke: #5389b4; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(516.879783 22.289897)">Heavy</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(516.879783 31.874444)">Daytime</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(516.879783 41.458991)">34</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 512.994595 76.969616 
+L 508.103107 78.720731 
+" style="fill: none; stroke: #e3aa50; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(516.879783 69.061263)">Heavy</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(516.879783 78.64581)">Dusk</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(516.879783 88.16395)">48</text>
+   </g>
+   <g id="patch_19">
+    <path d="M 512.879381 169.96867 
+L 480.771641 169.96867 
+L 477.150643 163.772827 
+" style="fill: none; stroke: #8176ad; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(516.879783 162.696389)">Heavy</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(516.879783 172.280936)">Nighttime-Lit</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(516.879783 181.865482)">83</text>
+   </g>
+   <g id="patch_20">
+    <path d="M 369.925371 173.055362 
+L 407.862894 173.055362 
+L 410.947255 166.575638 
+" style="fill: none; stroke: #71ab92; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_25">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(332.962361 165.849487)">Sparse</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(326.252674 175.367627)">Daytime</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(360.005643 184.952174)">9</text>
+   </g>
+   <g id="patch_21">
+    <path d="M 369.85194 82.819148 
+L 373.111738 83.720385 
+" style="fill: none; stroke: #c87575; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_26">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(332.962361 74.601181)">Sparse</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(291.931268 84.119322)">Nighttime-Dark</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(348.177361 93.703868)">123</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_22">
+    <path d="M 91.714862 355.497436 
+C 93.731848 368.609436 99.468938 380.871546 108.242395 390.822387 
+C 117.015852 400.773228 128.462722 408.001139 141.218786 411.644709 
+C 153.974851 415.288279 167.512397 415.196776 180.218043 411.381105 
+C 192.923689 407.565434 204.271807 400.183447 212.909949 390.114917 
+C 221.548091 380.046387 227.1189 367.707846 228.958456 354.569778 
+C 230.798013 341.431711 228.830215 328.037634 223.289582 315.983831 
+C 217.748949 303.930028 208.864694 293.715159 197.695627 286.556616 
+C 186.526561 279.398072 173.534743 275.592 160.268516 275.592 
+L 160.268516 303.132 
+C 168.26727 303.132 176.100572 305.426838 182.834862 309.743018 
+C 189.569152 314.059199 194.925835 320.218164 198.266511 327.485898 
+C 201.607187 334.753632 202.793654 342.829473 201.684509 350.750954 
+C 200.575365 358.672436 197.216495 366.111851 192.008203 372.182582 
+C 186.799912 378.253313 179.957664 382.704217 172.296907 385.004843 
+C 164.63615 387.305468 156.473806 387.360639 148.782649 385.16378 
+C 141.091493 382.966922 134.189704 378.608917 128.899825 372.609145 
+C 123.609947 366.609373 120.150819 359.216042 118.934695 351.310278 
+z
+" style="fill: #5389b4; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 160.268516 275.592 
+C 150.26874 275.592 140.386225 277.754533 131.300346 281.930934 
+C 122.214468 286.107335 114.138314 292.199658 107.627082 299.789083 
+C 101.11585 307.378508 96.322246 316.287044 93.575807 325.902271 
+C 90.829368 335.517497 90.194505 345.613913 91.714862 355.497436 
+L 118.934695 351.310278 
+C 118.018009 345.351095 118.400794 339.26355 120.056735 333.466134 
+C 121.712677 327.668718 124.602938 322.297394 128.528828 317.721418 
+C 132.454718 313.145441 137.324163 309.472129 142.802414 306.954004 
+C 148.280664 304.43588 154.239239 303.132 160.268516 303.132 
+z
+" style="fill: #e3aa50; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_5"/>
+   <g id="matplotlib.axis_6"/>
+   <g id="text_27">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="202.381662" y="383.427802" transform="rotate(-0 202.381662 383.427802)">72.6%</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="118.155369" y="311.167135" transform="rotate(-0 118.155369 311.167135)">27.4%</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #243746" x="160.268516" y="344.18325" transform="rotate(-0 160.268516 344.18325)">257,266</text>
+   </g>
+   <g id="text_30">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #65717b" x="160.268516" y="355.085437" transform="rotate(-0 160.268516 355.085437)">boxes</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle" x="160.268516" y="459.418359" transform="rotate(-0 160.268516 459.418359)">(c) Vehicle categories</text>
+   </g>
+   <g id="patch_24">
+    <path d="M 231.744534 395.760282 
+L 219.490128 395.760282 
+L 214.043563 391.087484 
+" style="fill: none; stroke: #5389b4; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(235.748516 393.34668)">Car</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(235.748516 402.864821)">186,700</text>
+   </g>
+   <g id="patch_25">
+    <path d="M 88.788733 294.143718 
+L 101.046903 294.143718 
+L 106.493468 298.816516 
+" style="fill: none; stroke: #e3aa50; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(58.991016 291.730117)">Truck</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(51.989141 301.248257)">70,566</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="patch_26">
+    <path d="M 473.421762 283.426375 
+C 468.494988 280.862158 463.277999 278.898979 457.882991 277.579057 
+C 452.487983 276.259135 446.953909 275.592 441.399783 275.592 
+L 441.399783 303.132 
+C 444.748594 303.132 448.085315 303.534243 451.338188 304.330078 
+C 454.591061 305.125914 457.736598 306.309596 460.707153 307.855667 
+z
+" style="fill: #71ab92; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 382.825003 382.097722 
+C 388.525826 391.087303 396.22034 398.645011 405.310734 404.183665 
+C 414.401128 409.722319 424.645724 413.094667 435.248589 414.038702 
+C 445.851454 414.982737 456.530699 413.473361 466.456621 409.627842 
+C 476.382543 405.782322 485.291251 399.702896 492.490599 391.861893 
+C 499.689948 384.02089 504.988536 374.626772 507.974699 364.409396 
+C 510.960861 354.192019 511.555209 343.423025 509.711565 332.939089 
+C 507.867921 322.455152 503.635301 312.535 497.342549 303.949359 
+C 491.049797 295.363719 482.864214 288.340848 473.421762 283.426375 
+L 460.707153 307.855667 
+C 466.400396 310.818806 471.335821 315.053183 475.12998 320.22982 
+C 478.92414 325.406456 481.476161 331.387724 482.587769 337.708921 
+C 483.699378 344.030118 483.341022 350.523188 481.540541 356.683665 
+C 479.74006 362.844142 476.545324 368.508243 472.20454 373.235906 
+C 467.863756 377.96357 462.49233 381.629106 456.507582 383.947728 
+C 450.522835 386.26635 444.083879 387.176415 437.690975 386.607217 
+C 431.298071 386.03802 425.121182 384.004692 419.640209 380.66521 
+C 414.159236 377.325727 409.519897 372.768874 406.082636 367.348686 
+z
+" style="fill: #5389b4; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 441.399783 275.592 
+C 428.981099 275.592 416.787372 278.927288 406.09757 285.248036 
+C 395.407767 291.568784 386.60917 300.645996 380.624637 311.527591 
+C 374.640104 322.409185 371.686449 334.700931 372.073474 347.113584 
+C 372.460499 359.526236 376.174181 371.610096 382.825003 382.097722 
+L 406.082636 367.348686 
+C 402.072582 361.025264 399.83345 353.739407 399.600097 346.255308 
+C 399.366744 338.771209 401.147623 331.360009 404.755945 324.799047 
+C 408.364266 318.238086 413.669303 312.765061 420.114625 308.954022 
+C 426.559947 305.142983 433.912047 303.132 441.399783 303.132 
+z
+" style="fill: #e3aa50; stroke: #ffffff; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_7"/>
+   <g id="matplotlib.axis_8"/>
+   <g id="text_34">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="454.586349" y="293.399114" transform="rotate(-0 454.586349 293.399114)">7.6%</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="482.272436" y="384.825383" transform="rotate(-0 482.272436 384.825383)">58.4%</text>
+   </g>
+   <g id="text_36">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #17212b" x="392.779666" y="320.557941" transform="rotate(-0 392.779666 320.557941)">34.0%</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #243746" x="441.399783" y="344.18325" transform="rotate(-0 441.399783 344.18325)">257,266</text>
+   </g>
+   <g id="text_38">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #65717b" x="441.399783" y="355.085437" transform="rotate(-0 441.399783 355.085437)">boxes</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'DejaVu Sans', sans-serif; text-anchor: middle" x="441.399783" y="459.418359" transform="rotate(-0 441.399783 459.418359)">(d) Object scale</text>
+   </g>
+   <g id="patch_29">
+    <path d="M 512.876592 269.157439 
+L 459.943392 269.157439 
+L 458.237951 276.128205 
+" style="fill: none; stroke: #71ab92; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_40">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(516.879783 266.743837)">Small</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(516.879783 276.261978)">19,649</text>
+   </g>
+   <g id="patch_30">
+    <path d="M 512.883294 397.72563 
+L 498.876951 397.72563 
+L 493.590822 392.872081 
+" style="fill: none; stroke: #5389b4; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(516.879783 395.312029)">Medium</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(516.879783 404.830169)">150,160</text>
+   </g>
+   <g id="patch_31">
+    <path d="M 369.918382 307.349539 
+L 373.027743 307.349539 
+L 379.315866 310.807808 
+" style="fill: none; stroke: #e3aa50; stroke-width: 0.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_42">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(338.726424 304.869532)">Large</text>
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans', sans-serif; fill: #243746" transform="translate(333.120408 314.454078)">87,457</text>
+   </g>
+  </g>
+ </g>
+</svg>

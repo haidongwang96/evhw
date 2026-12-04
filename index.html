@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EVHW: An RGB-Event Dataset and Benchmark for Roadside Highway Perception Across Lighting Conditions</title>
+  <meta name="description" content="EVHW is a real-world paired RGB-Event dataset and benchmark for fixed-view roadside highway vehicle perception across daytime, dusk, lit nighttime, and unlit nighttime conditions.">
+
+  <!-- Fonts (gracefully falls back to system sans/mono if offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/style.css">
+  <script src="static/js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Minimal Sticky Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="topbar-brand" href="#top">EVHW Benchmark</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        <a href="#abstract">Abstract</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#showcase">RGB vs. Event</a>
+        <a href="#benchmark">Benchmark</a>
+        <a href="#qualitative">Qualitative</a>
+        <a href="#bibtex">BibTeX</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================================================================
+         1. HERO & TEASER
+         =================================================================== -->
+    <section class="section section--hero">
+      <div class="container hero">
+        <!-- TODO: Update venue badge when accepted / published on arXiv -->
+        <span class="venue-badge">EVHW Dataset &amp; Benchmark · Preprint</span>
+
+        <h1 class="paper-title">
+          EVHW: An RGB-Event Dataset and Benchmark for Roadside Highway Perception Across Lighting Conditions
+        </h1>
+
+        <!-- Authors & Affiliations -->
+        <div class="authors">
+          <span class="author-item">Haidong Wang<sup>1</sup></span>
+          <span class="author-item">Weipeng Hu<sup>1</sup></span>
+          <span class="author-item">Hengxing Cai<sup>1</sup></span>
+          <span class="author-item">Junzhou Chen<sup>1</sup></span>
+        </div>
+        <div class="authors">
+          <span class="author-item">Kaifeng Lin<sup>2</sup></span>
+          <span class="author-item">Xiying Li<sup>1</sup></span>
+          <span class="author-item">Xiaogang Xiong<sup>2</sup></span>
+          <span class="author-item">Renxin Zhong<sup>1</sup></span>
+        </div>
+        <div class="affiliations" style="margin-top: 8px; margin-bottom: 24px;">
+          <span><sup>1</sup>Sun Yat-sen University</span>
+          <span><sup>2</sup>Harbin Institute of Technology</span>
+        </div>
+
+        <!-- Action Buttons (Nerfies pill style) -->
+        <!-- TODO: Replace "#" link with actual arXiv URL -->
+        <div class="action-links">
+          <a class="btn-pill btn-pill--muted" href="#bibtex" title="arXiv link coming soon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            arXiv <span class="btn-tag">Soon</span>
+          </a>
+          <a class="btn-pill" href="https://zenodo.org/records/24772990" target="_blank" rel="noopener noreferrer" title="Download EVHW Dataset on Zenodo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            Dataset (Zenodo)
+          </a>
+          <a class="btn-pill" href="#bibtex">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            BibTeX
+          </a>
+        </div>
+
+        <!-- Compact Key Numbers Strip -->
+        <div class="stats-strip" aria-label="Dataset summary statistics">
+          <div class="stat-cell">
+            <div class="stat-value">52</div>
+            <div class="stat-label">Sessions</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value">297</div>
+            <div class="stat-label">Sequences</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value">~69K</div>
+            <div class="stat-label">RGB Frames</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value">257K</div>
+            <div class="stat-label">Vehicle Boxes</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value">5</div>
+            <div class="stat-label">Lighting Scenarios</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value">13</div>
+            <div class="stat-label">Baselines</div>
+          </div>
+        </div>
+
+        <!-- Synchronized 3-Panel Teaser Video -->
+        <div class="teaser-box">
+          <div class="teaser-video-wrap">
+            <video id="teaser-video" autoplay loop muted playsinline controls preload="metadata">
+              <source src="static/videos/teaser_night_lit.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="teaser-bar">
+            <p class="teaser-caption" id="teaser-caption">
+              Longda Highway (Heavy Night-Lit): synchronized RGB (YOLOv11-L), Event (RVT-Base), and RGB+Event (FAOD-Base) predictions under dense nighttime traffic with street lighting and headlight glare.
+            </p>
+            <div class="tab-group" role="tablist" aria-label="Teaser scene selector">
+              <button class="tab-btn is-active" type="button" data-teaser="night_lit">Heavy Night-Lit</button>
+              <button class="tab-btn" type="button" data-teaser="night_dark">Sparse Night-Dark</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         2. ABSTRACT
+         =================================================================== -->
+    <section id="abstract" class="section section--tinted">
+      <div class="container">
+        <h2 class="section-title">Abstract</h2>
+        <div class="abstract-body">
+          <p>
+            Roadside highway vehicle perception requires continuous monitoring across daytime and nighttime conditions. When road lighting is absent, poorly visible vehicle bodies, severe headlight glare, and high-speed motion challenge conventional RGB-based vehicle detection. While event cameras offer high dynamic range and microsecond temporal resolution, existing traffic datasets primarily focus on vehicle-mounted perception or urban roadside monitoring. Real-world benchmarks combining paired RGB-Event sensing, fixed highway viewpoints, and coverage of both lit and unlit nighttime conditions remain limited. To bridge this gap, we present <strong>EVHW</strong>, a paired roadside RGB-Event dataset and benchmark, collected on two highways in urban and mountainous environments. EVHW covers five operating conditions, including daytime, dusk, and nighttime with and without road lighting. Extensive evaluations across RGB, Event, and multimodal baselines show that while conventional detectors degrade severely in unlit scenes, event-based models achieve remarkable accuracy and cross-site transferability by capturing clean, motion-focused dynamics. The evaluated RGB-Event fusion baselines exhibit wide performance variance across architectures and have yet to consistently surpass the strongest uni-modal models, indicating that further architectural advances are needed to fully unlock dual-modality complementarity. EVHW establishes a testbed for studying illumination robustness, cross-site generalization, and reliable multimodal fusion for roadside highway perception.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. DATASET OVERVIEW
+         =================================================================== -->
+    <section id="dataset" class="section">
+      <div class="container">
+        <h2 class="section-title">EVHW Dataset Overview</h2>
+        <p class="section-subtitle">
+          Collected on two contrasting highways—<strong>Longda Highway</strong> (Shenzhen, urban arterial with dense traffic) and <strong>Shaohui Highway</strong> (Huizhou, remote mountainous highway with sparse traffic and unlit nighttime segments)—using a hardware-synchronized dual-camera rig.
+        </p>
+
+        <!-- Figure 3: Sites + Sensor Rig + Zoomed Patches -->
+        <figure class="figure-card">
+          <img src="static/images/fig3_setup.jpg" alt="EVHW geographic collection sites, dual-camera sensor rig, and paired RGB-Event examples" loading="lazy">
+          <figcaption class="figure-caption">
+            <strong>Acquisition setup and collection sites.</strong> (a) Geographic locations of Longda Highway (red star, Shenzhen) and Shaohui Highway (blue star, Huizhou). (b) Side-by-side dual-camera sensor rig (DVSense DVSLume + Hikrobot RGB + DvsBox-Sync) preserving full optical throughput without beam-splitter light loss, and representative roadside viewpoints. (c) Paired RGB and event patches across daytime, lit nighttime, and unlit nighttime conditions.
+          </figcaption>
+        </figure>
+
+        <!-- Table 3: Sensor Specifications -->
+        <div class="spec-grid">
+          <div class="spec-card">
+            <h4>DVSense DVSLume</h4>
+            <div class="spec-role">Event Camera (DVS)</div>
+            <ul>
+              <li>Sony IMX636 event-based sensor</li>
+              <li>1280 × 720 resolution, 4.8 μm pixel</li>
+              <li>&gt; 110 dB dynamic range</li>
+              <li>Raw asynchronous event stream + BAF denoising</li>
+            </ul>
+          </div>
+          <div class="spec-card">
+            <h4>Hikrobot MV-CU013A0UC</h4>
+            <div class="spec-role">Industrial RGB Camera</div>
+            <ul>
+              <li>1280 × 1024 native resolution</li>
+              <li>4.8 μm pixel size</li>
+              <li>30 Hz synchronized frame rate</li>
+              <li>Full optical throughput (no beam splitter)</li>
+            </ul>
+          </div>
+          <div class="spec-card">
+            <h4>DvsBox-Sync &amp; Calibration</h4>
+            <div class="spec-role">Hardware Sync &amp; Alignment</div>
+            <ul>
+              <li>RGB Trigger Out → DVS Trigger In</li>
+              <li>Microsecond-level temporal alignment</li>
+              <li>Fixed compact baseline + planar homography</li>
+              <li>Includes intrinsics, extrinsics &amp; homographies</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Figure 1: Dataset Composition SVG -->
+        <h3 class="subsection-title">Dataset Composition &amp; Statistics</h3>
+        <figure class="figure-card">
+          <img src="static/images/evhw_composition.svg" alt="EVHW dataset composition by scenario, vehicle class, and object scale" loading="lazy">
+          <figcaption class="figure-caption">
+            <strong>EVHW dataset composition.</strong> Distribution of (a) RGB frames and (b) sequences across the five operating scenarios, (c) manually annotated vehicle bounding boxes (<code>car</code> and <code>truck</code> with persistent track IDs), and (d) bounding-box scale distribution. Sequences are strictly partitioned at the sequence level (~7:2:1) to prevent temporal leakage.
+          </figcaption>
+        </figure>
+
+        <!-- Table 2: Per-Site & Lighting Statistics -->
+        <div class="table-wrap">
+          <table class="acad-table">
+            <thead>
+              <tr>
+                <th rowspan="2" class="text-left">Site</th>
+                <th rowspan="2" class="text-left">Condition</th>
+                <th rowspan="2">Sess.</th>
+                <th colspan="4">Sequences (Split)</th>
+                <th colspan="3">Per-Session Avg.</th>
+                <th colspan="3">Annotation Stats</th>
+              </tr>
+              <tr>
+                <th>Train</th>
+                <th>Val</th>
+                <th>Test</th>
+                <th>Total</th>
+                <th>Frames</th>
+                <th>Boxes</th>
+                <th>Tracks</th>
+                <th>B/F</th>
+                <th>Car (%)</th>
+                <th>Truck (%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="text-left" rowspan="3"><strong>Longda</strong></td>
+                <td class="text-left">Daytime (Heavy)</td>
+                <td>6</td><td>23</td><td>6</td><td>5</td><td>34</td>
+                <td>1,679</td><td>7,204</td><td>125.0</td><td>4.29</td><td>72.1</td><td>27.9</td>
+              </tr>
+              <tr>
+                <td class="text-left">Dusk (Heavy)</td>
+                <td>7</td><td>29</td><td>12</td><td>7</td><td>48</td>
+                <td>1,962</td><td>8,811</td><td>154.4</td><td>4.49</td><td>70.5</td><td>29.5</td>
+              </tr>
+              <tr>
+                <td class="text-left">Night-Lit (Heavy)</td>
+                <td>16</td><td>59</td><td>15</td><td>9</td><td>83</td>
+                <td>1,442</td><td>8,098</td><td>98.1</td><td>5.61</td><td>71.0</td><td>29.0</td>
+              </tr>
+              <tr class="group-start">
+                <td class="text-left" rowspan="2"><strong>Shaohui</strong></td>
+                <td class="text-left">Daytime (Sparse)</td>
+                <td>2</td><td>5</td><td>3</td><td>1</td><td>9</td>
+                <td>682</td><td>980</td><td>12.0</td><td>1.44</td><td>96.5</td><td>3.5</td>
+              </tr>
+              <tr>
+                <td class="text-left">Night-Dark (Sparse)</td>
+                <td>21</td><td>92</td><td>23</td><td>8</td><td>123</td>
+                <td>792</td><td>992</td><td>12.2</td><td>1.25</td><td>87.2</td><td>12.8</td>
+              </tr>
+              <tr class="group-start row-highlight">
+                <td class="text-left" colspan="2">Dataset Total</td>
+                <td>52</td><td>208</td><td>59</td><td>30</td><td>297</td>
+                <td colspan="6" class="text-left">~69K synchronized RGB frames · 257K boxes · persistent track IDs · complete raw event streams</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table 1: Comparison with Existing Event-based Traffic Datasets -->
+        <h3 class="subsection-title">Comparison with Representative Event Traffic Datasets</h3>
+        <div class="table-wrap">
+          <table class="acad-table">
+            <thead>
+              <tr>
+                <th class="text-left">Dataset</th>
+                <th>Perspective</th>
+                <th>Boxes</th>
+                <th>Event+RGB</th>
+                <th>Event Res.</th>
+                <th class="text-left">Main Contrast to EVHW</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="text-left">DSEC</td><td>ego-view</td><td>390K</td><td>✓</td><td>640 × 480</td><td class="text-left">Ego-view stereo driving data</td></tr>
+              <tr><td class="text-left">CoSEC</td><td>ego-view</td><td>—</td><td>✓</td><td>1280 × 720</td><td class="text-left">All-day ego-view coaxial driving data</td></tr>
+              <tr><td class="text-left">Gen1</td><td>ego-view</td><td>255K</td><td>✗</td><td>304 × 240</td><td class="text-left">Low-resolution ego-view driving data</td></tr>
+              <tr><td class="text-left">1 Megapixel</td><td>ego-view</td><td>25M</td><td>✗</td><td>1280 × 720</td><td class="text-left">Large-scale ego-view automotive detection</td></tr>
+              <tr><td class="text-left">PEOD</td><td>ego-view</td><td>340K</td><td>✓</td><td>1280 × 720</td><td class="text-left">Ego-view under challenging conditions</td></tr>
+              <tr class="group-start"><td class="text-left">eTraM</td><td>fixed-view</td><td>2M</td><td>✗</td><td>1280 × 720</td><td class="text-left">Event-only normal traffic monitoring</td></tr>
+              <tr><td class="text-left">TUMTraf Event</td><td>fixed-view</td><td>50K</td><td>✓</td><td>640 × 480</td><td class="text-left">Single-intersection traffic monitoring</td></tr>
+              <tr><td class="text-left">DRTD</td><td>fixed-view</td><td>125K</td><td>✓</td><td>1280 × 720</td><td class="text-left">Urban roadside traffic with normal lighting variation</td></tr>
+              <tr class="row-highlight"><td class="text-left">EVHW (Ours)</td><td>fixed-view</td><td>257K</td><td>✓</td><td>1280 × 720</td><td class="text-left">Roadside highway across daytime, dusk, lit &amp; unlit nighttime</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. INTERACTIVE RGB vs. EVENT SHOWCASE
+         =================================================================== -->
+    <section id="showcase" class="section section--tinted">
+      <div class="container">
+        <h2 class="section-title">Interactive RGB vs. Event Showcase</h2>
+        <p class="section-subtitle">
+          Drag the slider across all five EVHW highway scenarios to compare conventional RGB frames against spatially aligned event streams.
+        </p>
+
+        <div class="showcase-controls">
+          <div class="tab-group" role="tablist" aria-label="Lighting scenario selector">
+            <button class="tab-btn is-active" type="button" data-showcase="heavy_night_lit">Heavy Night-Lit</button>
+            <button class="tab-btn" type="button" data-showcase="sparse_night_dark">Sparse Night-Dark</button>
+            <button class="tab-btn" type="button" data-showcase="heavy_day">Heavy Daytime</button>
+            <button class="tab-btn" type="button" data-showcase="heavy_dusk">Heavy Dusk</button>
+            <button class="tab-btn" type="button" data-showcase="sparse_day">Sparse Daytime</button>
+          </div>
+        </div>
+
+        <div class="compare-wrapper">
+          <!-- Bottom Layer: Event -->
+          <div class="compare-layer">
+            <img id="compare-img-event" src="static/images/showcase/heavy_night_lit_event.jpg" alt="Event camera visualization">
+          </div>
+          <!-- Top Layer (clipped): RGB -->
+          <div id="compare-top" class="compare-layer compare-layer--top">
+            <img id="compare-img-rgb" src="static/images/showcase/heavy_night_lit_rgb.jpg" alt="RGB camera frame">
+          </div>
+
+          <span id="compare-badge-left" class="compare-badge compare-badge--left">RGB Frame (Ground Truth)</span>
+          <span id="compare-badge-right" class="compare-badge compare-badge--right">Event Stream (Ground Truth)</span>
+
+          <div id="compare-divider" class="compare-divider">
+            <div class="compare-handle" aria-hidden="true">↔</div>
+          </div>
+
+          <input id="compare-range" class="compare-range" type="range" min="0" max="100" value="50" aria-label="Slide to compare RGB and Event views">
+        </div>
+
+        <div class="showcase-meta">
+          <span id="showcase-desc">Longda Highway · Heavy Night-Lit — Dense urban expressway with street lighting, strong headlight glare, and road reflections.</span>
+          <span>Tip: drag left / right to wipe between modalities</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. BENCHMARK RESULTS
+         =================================================================== -->
+    <section id="benchmark" class="section">
+      <div class="container">
+        <h2 class="section-title">Benchmark Results</h2>
+        <p class="section-subtitle">
+          Evaluation of 13 detector configurations across RGB-only, Event-only, and RGB+Event fusion paradigms using COCO-style AP and AP<sub>50</sub> on unified joint ground-truth annotations.
+        </p>
+
+        <!-- Pure SVG Grouped Bar Chart: Best Model per Modality across Scenarios -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3 class="chart-title">Best AP by Modality Across Scenarios &amp; Cross-Site Transfer</h3>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background:#64748b"></span>Best RGB</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#2563eb"></span>Best Event</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:#0d9488"></span>Best RGB+Event Fusion</span>
+            </div>
+          </div>
+          <!-- 7 groups: Heavy Day, Heavy Dusk, Heavy Night-Lit, Sparse Day, Sparse Night-Dark, Overall, Cross-Site -->
+          <svg viewBox="0 0 880 250" width="100%" role="img" aria-label="Grouped bar chart comparing best AP of RGB, Event, and RGB+Event fusion models across scenarios">
+            <!-- Horizontal gridlines (0.0 to 1.0, plot y from 205 down to 25 -> height 180px) -->
+            <g stroke="#e5e7eb" stroke-width="1">
+              <line x1="48" y1="205" x2="862" y2="205"/>
+              <line x1="48" y1="169" x2="862" y2="169" stroke-dasharray="3 3"/>
+              <line x1="48" y1="133" x2="862" y2="133" stroke-dasharray="3 3"/>
+              <line x1="48" y1="97" x2="862" y2="97" stroke-dasharray="3 3"/>
+              <line x1="48" y1="61" x2="862" y2="61" stroke-dasharray="3 3"/>
+              <line x1="48" y1="25" x2="862" y2="25" stroke-dasharray="3 3"/>
+            </g>
+            <!-- Y-axis labels -->
+            <g fill="#6b7280" font-size="11" text-anchor="end">
+              <text x="40" y="209">0.0</text>
+              <text x="40" y="173">0.2</text>
+              <text x="40" y="137">0.4</text>
+              <text x="40" y="101">0.6</text>
+              <text x="40" y="65">0.8</text>
+              <text x="40" y="29">1.0</text>
+            </g>
+
+            <!-- Vertical separator before Overall / Cross-Site -->
+            <line x1="628" y1="22" x2="628" y2="212" stroke="#d1d5db" stroke-dasharray="4 4"/>
+
+            <!-- Bars (y = 205 - ap*180, h = ap*180) -->
+            <!-- 1. Heavy Day: RGB 0.786, Event 0.716, Fusion 0.763 -->
+            <g transform="translate(68,0)">
+              <rect x="0" y="63.5" width="22" height="141.5" rx="2" fill="#64748b"/>
+              <rect x="26" y="76.1" width="22" height="128.9" rx="2" fill="#2563eb"/>
+              <rect x="52" y="67.7" width="22" height="137.3" rx="2" fill="#0d9488"/>
+              <g font-size="10" fill="#374151" text-anchor="middle" font-weight="600">
+                <text x="11" y="59">.786</text><text x="37" y="71">.716</text><text x="63" y="63">.763</text>
+              </g>
+              <text x="37" y="226" font-size="11" fill="#374151" text-anchor="middle">Heavy Day</text>
+            </g>
+
+            <!-- 2. Heavy Dusk: RGB 0.778, Event 0.838, Fusion 0.795 -->
+            <g transform="translate(182,0)">
+              <rect x="0" y="65.0" width="22" height="140.0" rx="2" fill="#64748b"/>
+              <rect x="26" y="54.2" width="22" height="150.8" rx="2" fill="#2563eb"/>
+              <rect x="52" y="61.9" width="22" height="143.1" rx="2" fill="#0d9488"/>
+              <g font-size="10" fill="#374151" text-anchor="middle" font-weight="600">
+                <text x="11" y="60">.778</text><text x="37" y="49">.838</text><text x="63" y="57">.795</text>
+              </g>
+              <text x="37" y="226" font-size="11" fill="#374151" text-anchor="middle">Heavy Dusk</text>
+            </g>
+
+            <!-- 3. Heavy Night-Lit: RGB 0.711, Event 0.816, Fusion 0.758 -->
+            <g transform="translate(296,0)">
+              <rect x="0" y="77.0" width="22" height="128.0" rx="2" fill="#64748b"/>
+              <rect x="26" y="58.1" width="22" height="146.9" rx="2" fill="#2563eb"/>
+              <rect x="52" y="68.6" width="22" height="136.4" rx="2" fill="#0d9488"/>
+              <g font-size="10" fill="#374151" text-anchor="middle" font-weight="600">
+                <text x="11" y="72">.711</text><text x="37" y="53">.816</text><text x="63" y="64">.758</text>
+              </g>
+              <text x="37" y="226" font-size="11" fill="#374151" text-anchor="middle">Night-Lit</text>
+            </g>
+
+            <!-- 4. Sparse Day: RGB 0.460, Event 0.889, Fusion 0.648 -->
+            <g transform="translate(410,0)">
+              <rect x="0" y="122.2" width="22" height="82.8" rx="2" fill="#64748b"/>
+              <rect x="26" y="45.0" width="22" height="160.0" rx="2" fill="#2563eb"/>
+              <rect x="52" y="88.4" width="22" height="116.6" rx="2" fill="#0d9488"/>
+              <g font-size="10" fill="#374151" text-anchor="middle" font-weight="600">
+                <text x="11" y="117">.460</text><text x="37" y="40">.889</text><text x="63" y="83">.648</text>
+              </g>
+              <text x="37" y="226" font-size="11" fill="#374151" text-anchor="middle">Sparse Day</text>
+            </g>
+
+            <!-- 5. Sparse Night-Dark: RGB 0.581, Event 0.567, Fusion 0.653 -->
+            <g transform="translate(524,0)">
+              <rect x="0" y="100.4" width="22" height="104.6" rx="2" fill="#64748b"/>
+              <rect x="26" y="102.9" width="22" height="102.1" rx="2" fill="#2563eb"/>
+              <rect x="52" y="87.5" width="22" height="117.5" rx="2" fill="#0d9488"/>
+              <g font-size="10" fill="#374151" text-anchor="middle" font-weight="600">
+                <text x="11" y="95">.581</text><text x="37" y="98">.567</text><text x="63" y="82">.653</text>
+              </g>
+              <text x="37" y="226" font-size="11" fill="#374151" text-anchor="middle">Night-Dark</text>
+            </g>
+
+            <!-- 6. Overall: RGB 0.735, Event 0.789, Fusion 0.761 -->
+            <g transform="translate(650,0)">
+              <rect x="0" y="72.7" width="22" height="132.3" rx="2" fill="#64748b"/>
+              <rect x="26" y="63.0" width="22" height="142.0" rx="2" fill="#2563eb"/>
+              <rect x="52" y="68.0" width="22" height="137.0" rx="2" fill="#0d9488"/>
+              <g font-size="10" fill="#374151" text-anchor="middle" font-weight="600">
+                <text x="11" y="68">.735</text><text x="37" y="58">.789</text><text x="63" y="63">.761</text>
+              </g>
+              <text x="37" y="226" font-size="11" fill="#111827" font-weight="700" text-anchor="middle">Overall</text>
+            </g>
+
+            <!-- 7. Cross-Site (LD->SH Night-Dark): RGB 0.215, Event 0.508, Fusion 0.181 -->
+            <g transform="translate(766,0)">
+              <rect x="0" y="166.3" width="22" height="38.7" rx="2" fill="#64748b"/>
+              <rect x="26" y="113.6" width="22" height="91.4" rx="2" fill="#2563eb"/>
+              <rect x="52" y="172.4" width="22" height="32.6" rx="2" fill="#0d9488"/>
+              <g font-size="10" fill="#374151" text-anchor="middle" font-weight="600">
+                <text x="11" y="161">.215</text><text x="37" y="109">.508</text><text x="63" y="167">.181</text>
+              </g>
+              <text x="37" y="226" font-size="11" fill="#111827" font-weight="700" text-anchor="middle">Cross-Site</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Benchmark Table Tabs & Modality Filter -->
+        <div class="bench-toolbar">
+          <div class="tab-group" role="tablist" aria-label="Benchmark table selector">
+            <button class="tab-btn is-active" type="button" data-bench-tab="panel-table4">Table 4 · Multi-Scenario</button>
+            <button class="tab-btn" type="button" data-bench-tab="panel-table5">Table 5 · Nighttime Scale</button>
+            <button class="tab-btn" type="button" data-bench-tab="panel-table6">Table 6 · Cross-Site</button>
+          </div>
+          <div class="tab-group" aria-label="Modality filter">
+            <button class="tab-btn is-active" type="button" data-mod-filter="all">All</button>
+            <button class="tab-btn" type="button" data-mod-filter="rgb">RGB</button>
+            <button class="tab-btn" type="button" data-mod-filter="event">Event</button>
+            <button class="tab-btn" type="button" data-mod-filter="fusion">RGB+Event</button>
+          </div>
+        </div>
+
+        <!-- Panel 1: Table 4 (Multi-Scenario) -->
+        <div id="panel-table4" class="bench-panel is-active">
+          <div class="table-wrap">
+            <table class="acad-table">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="text-left">Method</th>
+                  <th rowspan="2">Modality</th>
+                  <th rowspan="2" class="text-left">Backbone / Size</th>
+                  <th colspan="2">Heavy Daytime</th>
+                  <th colspan="2">Heavy Dusk</th>
+                  <th colspan="2">Heavy Night-Lit</th>
+                  <th colspan="2">Sparse Daytime</th>
+                  <th colspan="2">Sparse Night-Dark</th>
+                  <th colspan="2">Overall</th>
+                </tr>
+                <tr>
+                  <th>AP↑</th><th>AP50↑</th>
+                  <th>AP↑</th><th>AP50↑</th>
+                  <th>AP↑</th><th>AP50↑</th>
+                  <th>AP↑</th><th>AP50↑</th>
+                  <th>AP↑</th><th>AP50↑</th>
+                  <th>AP↑</th><th>AP50↑</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-modality="rgb">
+                  <td class="text-left">YOLOv11</td><td><span class="mod-pill mod-pill--rgb">RGB</span></td><td class="text-left">Medium</td>
+                  <td>0.784</td><td>0.987</td><td>0.776</td><td>0.963</td><td>0.695</td><td>0.956</td><td>0.323</td><td>0.478</td><td>0.581</td><td>0.978</td><td>0.729</td><td>0.963</td>
+                </tr>
+                <tr data-modality="rgb">
+                  <td class="text-left">YOLOv11</td><td><span class="mod-pill mod-pill--rgb">RGB</span></td><td class="text-left">Large</td>
+                  <td class="best">0.786</td><td class="best">0.989</td><td>0.772</td><td>0.963</td><td>0.698</td><td>0.946</td><td>0.460</td><td>0.636</td><td>0.523</td><td>0.917</td><td>0.731</td><td>0.960</td>
+                </tr>
+                <tr data-modality="rgb">
+                  <td class="text-left">YOLOv26</td><td><span class="mod-pill mod-pill--rgb">RGB</span></td><td class="text-left">Medium</td>
+                  <td>0.773</td><td>0.981</td><td>0.778</td><td>0.960</td><td>0.708</td><td>0.952</td><td>0.253</td><td>0.356</td><td>0.548</td><td>0.974</td><td>0.734</td><td>0.958</td>
+                </tr>
+                <tr data-modality="rgb">
+                  <td class="text-left">RT-DETR</td><td><span class="mod-pill mod-pill--rgb">RGB</span></td><td class="text-left">Large</td>
+                  <td>0.773</td><td>0.981</td><td>0.778</td><td>0.963</td><td>0.711</td><td>0.958</td><td>0.368</td><td>0.502</td><td>0.542</td><td>0.967</td><td>0.735</td><td>0.962</td>
+                </tr>
+
+                <tr class="group-start" data-modality="event">
+                  <td class="text-left">RVT</td><td><span class="mod-pill mod-pill--event">Event</span></td><td class="text-left">Small</td>
+                  <td>0.716</td><td>0.988</td><td class="best">0.838</td><td>0.990</td><td>0.804</td><td class="best">0.990</td><td>0.861</td><td class="best">0.995</td><td>0.552</td><td>0.986</td><td class="best">0.789</td><td>0.989</td>
+                </tr>
+                <tr data-modality="event">
+                  <td class="text-left">RVT</td><td><span class="mod-pill mod-pill--event">Event</span></td><td class="text-left">Base</td>
+                  <td>0.710</td><td>0.987</td><td>0.826</td><td class="best">0.991</td><td class="best">0.816</td><td class="best">0.990</td><td class="best">0.889</td><td class="best">0.995</td><td>0.538</td><td class="best">0.994</td><td>0.788</td><td class="best">0.990</td>
+                </tr>
+                <tr data-modality="event">
+                  <td class="text-left">SAST</td><td><span class="mod-pill mod-pill--event">Event</span></td><td class="text-left">Base</td>
+                  <td>0.706</td><td>0.982</td><td>0.671</td><td>0.952</td><td>0.691</td><td>0.924</td><td>0.607</td><td>0.886</td><td>0.565</td><td>0.987</td><td>0.684</td><td>0.949</td>
+                </tr>
+                <tr data-modality="event">
+                  <td class="text-left">EVRT-DETR</td><td><span class="mod-pill mod-pill--event">Event</span></td><td class="text-left">PResNet-18</td>
+                  <td>0.690</td><td>0.976</td><td>0.701</td><td>0.952</td><td>0.699</td><td>0.914</td><td>0.678</td><td>0.850</td><td>0.567</td><td>0.983</td><td>0.695</td><td>0.943</td>
+                </tr>
+
+                <tr class="group-start" data-modality="fusion">
+                  <td class="text-left">RGB-EVS-FPN</td><td><span class="mod-pill mod-pill--fusion">RGB+Event</span></td><td class="text-left">ResNet-50</td>
+                  <td>0.763</td><td>0.978</td><td>0.691</td><td>0.917</td><td>0.539</td><td>0.708</td><td>0.615</td><td>0.798</td><td>0.503</td><td>0.848</td><td>0.627</td><td>0.833</td>
+                </tr>
+                <tr data-modality="fusion">
+                  <td class="text-left">RENet</td><td><span class="mod-pill mod-pill--fusion">RGB+Event</span></td><td class="text-left">R101 + R18</td>
+                  <td>0.662</td><td>0.969</td><td>0.577</td><td>0.927</td><td>0.432</td><td>0.738</td><td>0.486</td><td>0.908</td><td>0.543</td><td>0.972</td><td>0.525</td><td>0.856</td>
+                </tr>
+                <tr data-modality="fusion">
+                  <td class="text-left">SODFormer</td><td><span class="mod-pill mod-pill--fusion">RGB+Event</span></td><td class="text-left">ResNet-50</td>
+                  <td>0.429</td><td>0.871</td><td>0.398</td><td>0.859</td><td>0.236</td><td>0.588</td><td>0.497</td><td>0.939</td><td>0.445</td><td>0.941</td><td>0.330</td><td>0.739</td>
+                </tr>
+                <tr data-modality="fusion">
+                  <td class="text-left">DAGR</td><td><span class="mod-pill mod-pill--fusion">RGB+Event</span></td><td class="text-left">ResNet-50</td>
+                  <td>0.672</td><td>0.937</td><td>0.624</td><td>0.911</td><td>0.573</td><td>0.837</td><td>0.641</td><td>0.972</td><td>0.506</td><td>0.952</td><td>0.606</td><td>0.886</td>
+                </tr>
+                <tr data-modality="fusion">
+                  <td class="text-left">FAOD</td><td><span class="mod-pill mod-pill--fusion">RGB+Event</span></td><td class="text-left">Base</td>
+                  <td>0.745</td><td>0.964</td><td>0.795</td><td>0.963</td><td>0.758</td><td>0.928</td><td>0.648</td><td>0.793</td><td class="best">0.653</td><td>0.987</td><td>0.761</td><td>0.946</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Panel 2: Table 5 (Nighttime Scale-Specific AP) -->
+        <div id="panel-table5" class="bench-panel">
+          <div class="table-wrap">
+            <table class="acad-table">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="text-left">Method</th>
+                  <th rowspan="2">Modality</th>
+                  <th colspan="3">Heavy Night-Lit</th>
+                  <th colspan="3">Sparse Night-Dark</th>
+                </tr>
+                <tr>
+                  <th>AP<sub>S</sub>↑</th><th>AP<sub>M</sub>↑</th><th>AP<sub>L</sub>↑</th>
+                  <th>AP<sub>S</sub>↑</th><th>AP<sub>M</sub>↑</th><th>AP<sub>L</sub>↑</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-modality="rgb"><td class="text-left">YOLOv11-M</td><td><span class="mod-pill mod-pill--rgb">RGB</span></td><td>0.336</td><td>0.681</td><td>0.741</td><td>0.529</td><td>0.633</td><td>0.490</td></tr>
+                <tr data-modality="rgb"><td class="text-left">YOLOv11-L</td><td><span class="mod-pill mod-pill--rgb">RGB</span></td><td>0.295</td><td>0.688</td><td>0.734</td><td>0.467</td><td>0.599</td><td>0.447</td></tr>
+                <tr data-modality="rgb"><td class="text-left">YOLOv26-M</td><td><span class="mod-pill mod-pill--rgb">RGB</span></td><td>0.310</td><td>0.689</td><td>0.746</td><td>0.507</td><td>0.608</td><td>0.455</td></tr>
+                <tr data-modality="rgb"><td class="text-left">RT-DETR-L</td><td><span class="mod-pill mod-pill--rgb">RGB</span></td><td>0.303</td><td>0.701</td><td>0.746</td><td>0.439</td><td>0.617</td><td>0.462</td></tr>
+
+                <tr class="group-start" data-modality="event"><td class="text-left">RVT-Small</td><td><span class="mod-pill mod-pill--event">Event</span></td><td>0.442</td><td>0.784</td><td>0.857</td><td class="best">0.648</td><td>0.566</td><td>0.451</td></tr>
+                <tr data-modality="event"><td class="text-left">RVT-Base</td><td><span class="mod-pill mod-pill--event">Event</span></td><td class="best">0.473</td><td class="best">0.795</td><td class="best">0.864</td><td>0.563</td><td>0.533</td><td>0.492</td></tr>
+                <tr data-modality="event"><td class="text-left">SAST-Base</td><td><span class="mod-pill mod-pill--event">Event</span></td><td>0.289</td><td>0.648</td><td>0.794</td><td>0.579</td><td>0.572</td><td>0.487</td></tr>
+                <tr data-modality="event"><td class="text-left">EVRT-DETR</td><td><span class="mod-pill mod-pill--event">Event</span></td><td>0.257</td><td>0.658</td><td>0.804</td><td>0.588</td><td>0.606</td><td>0.478</td></tr>
+
+                <tr class="group-start" data-modality="fusion"><td class="text-left">RGB-EVS-FPN</td><td><span class="mod-pill mod-pill--fusion">RGB+Event</span></td><td>0.191</td><td>0.509</td><td>0.772</td><td>0.223</td><td>0.537</td><td>0.542</td></tr>
+                <tr data-modality="fusion"><td class="text-left">RENet</td><td><span class="mod-pill mod-pill--fusion">RGB+Event</span></td><td>0.092</td><td>0.357</td><td>0.623</td><td>0.382</td><td>0.518</td><td>0.570</td></tr>
+                <tr data-modality="fusion"><td class="text-left">SODFormer</td><td><span class="mod-pill mod-pill--fusion">RGB+Event</span></td><td>0.201</td><td>0.157</td><td>0.533</td><td>0.345</td><td>0.477</td><td>0.428</td></tr>
+                <tr data-modality="fusion"><td class="text-left">DAGR</td><td><span class="mod-pill mod-pill--fusion">RGB+Event</span></td><td>0.122</td><td>0.546</td><td>0.724</td><td>0.377</td><td>0.525</td><td>0.469</td></tr>
+                <tr data-modality="fusion"><td class="text-left">FAOD-Base</td><td><span class="mod-pill mod-pill--fusion">RGB+Event</span></td><td>0.429</td><td>0.738</td><td>0.807</td><td>0.551</td><td class="best">0.660</td><td class="best">0.596</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Panel 3: Table 6 (Cross-Site Generalization) -->
+        <div id="panel-table6" class="bench-panel">
+          <div class="table-wrap">
+            <table class="acad-table">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="text-left">Method</th>
+                  <th rowspan="2">Modality</th>
+                  <th colspan="2">Cross-Site Test (Longda → Shaohui Night-Dark)</th>
+                  <th colspan="2">Drop vs. Overall (Table 4)</th>
+                </tr>
+                <tr>
+                  <th>AP↑</th><th>AP50↑</th>
+                  <th>ΔAP↓</th><th>ΔAP50↓</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-modality="rgb"><td class="text-left">YOLOv11-M</td><td><span class="mod-pill mod-pill--rgb">RGB</span></td><td>0.204</td><td>0.535</td><td>0.525</td><td>0.428</td></tr>
+                <tr data-modality="rgb"><td class="text-left">YOLOv11-L</td><td><span class="mod-pill mod-pill--rgb">RGB</span></td><td>0.181</td><td>0.467</td><td>0.550</td><td>0.493</td></tr>
+                <tr data-modality="rgb"><td class="text-left">YOLOv26-M</td><td><span class="mod-pill mod-pill--rgb">RGB</span></td><td>0.215</td><td>0.519</td><td>0.519</td><td>0.439</td></tr>
+                <tr data-modality="rgb"><td class="text-left">RT-DETR-L</td><td><span class="mod-pill mod-pill--rgb">RGB</span></td><td>0.207</td><td>0.485</td><td>0.528</td><td>0.477</td></tr>
+
+                <tr class="group-start" data-modality="event"><td class="text-left">RVT-Small</td><td><span class="mod-pill mod-pill--event">Event</span></td><td>0.493</td><td>0.764</td><td>0.296</td><td>0.225</td></tr>
+                <tr data-modality="event"><td class="text-left">RVT-Base</td><td><span class="mod-pill mod-pill--event">Event</span></td><td>0.499</td><td>0.775</td><td>0.289</td><td>0.215</td></tr>
+                <tr data-modality="event"><td class="text-left">SAST-Base</td><td><span class="mod-pill mod-pill--event">Event</span></td><td class="best">0.508</td><td class="best">0.783</td><td>0.176</td><td class="best">0.166</td></tr>
+
+                <tr class="group-start" data-modality="fusion"><td class="text-left">RGB-EVS-FPN</td><td><span class="mod-pill mod-pill--fusion">RGB+Event</span></td><td>0.130</td><td>0.338</td><td>0.497</td><td>0.495</td></tr>
+                <tr data-modality="fusion"><td class="text-left">RENet</td><td><span class="mod-pill mod-pill--fusion">RGB+Event</span></td><td>0.181</td><td>0.398</td><td>0.344</td><td>0.458</td></tr>
+                <tr data-modality="fusion"><td class="text-left">SODFormer</td><td><span class="mod-pill mod-pill--fusion">RGB+Event</span></td><td>0.173</td><td>0.374</td><td class="best">0.157</td><td>0.365</td></tr>
+                <tr data-modality="fusion"><td class="text-left">FAOD-Base</td><td><span class="mod-pill mod-pill--fusion">RGB+Event</span></td><td>0.176</td><td>0.403</td><td>0.585</td><td>0.543</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. QUALITATIVE DETECTION COMPARISON (10 MODELS, DYNAMIC)
+         =================================================================== -->
+    <section id="qualitative" class="section section--tinted">
+      <div class="container">
+        <h2 class="section-title">Qualitative Detection Comparison</h2>
+        <p class="section-subtitle">
+          Synchronized dynamic predictions of <strong>10 distinct baseline architectures</strong> grouped by modality across all five highway scenarios (one representative clip per scenario). Drag the timeline slider or press Play to scrub frame-by-frame; click any model to inspect enlarged.
+        </p>
+
+        <!-- Controls: Scenario tabs + Modality category filter + Draggable timeline -->
+        <div class="qual-toolbar">
+          <div class="qual-toolbar-row">
+            <div class="tab-group" role="tablist" aria-label="Qualitative scenario selector">
+              <button class="tab-btn is-active" type="button" data-qual="heavy_night_lit">Heavy Night-Lit</button>
+              <button class="tab-btn" type="button" data-qual="sparse_night_dark">Sparse Night-Dark</button>
+              <button class="tab-btn" type="button" data-qual="heavy_day">Heavy Daytime</button>
+              <button class="tab-btn" type="button" data-qual="heavy_dusk">Heavy Dusk</button>
+              <button class="tab-btn" type="button" data-qual="sparse_day">Sparse Daytime</button>
+            </div>
+            <div class="tab-group" aria-label="Qualitative modality category filter">
+              <button class="tab-btn is-active" type="button" data-qual-group="all">All (10)</button>
+              <button class="tab-btn" type="button" data-qual-group="rgb">RGB (2)</button>
+              <button class="tab-btn" type="button" data-qual-group="event">Event (3)</button>
+              <button class="tab-btn" type="button" data-qual-group="fusion">RGB+Event (5)</button>
+            </div>
+          </div>
+
+          <div class="qual-transport">
+            <button id="qual-prev" class="transport-btn" type="button" aria-label="Previous frame">◀</button>
+            <button id="qual-play" class="transport-btn" type="button">▶ Play</button>
+            <button id="qual-next" class="transport-btn" type="button" aria-label="Next frame">▶</button>
+            <input id="qual-timeline" class="qual-timeline" type="range" min="0" max="24" value="10" aria-label="Scrub synchronized frames across all models">
+            <button id="qual-speed" class="transport-btn" type="button" title="Toggle playback speed">1×</button>
+            <output id="qual-frame-readout" class="qual-frame-readout" for="qual-timeline">11 / 25 · #050</output>
+          </div>
+        </div>
+
+        <!-- Group 1: RGB-only Models (2) -->
+        <div class="qual-group" data-group-modality="rgb">
+          <div class="qual-group-header">
+            <span class="mod-pill mod-pill--rgb">RGB-only</span>
+            <h3 class="qual-group-title">Frame-Based Detectors</h3>
+            <span class="qual-group-count">2 models</span>
+          </div>
+          <div class="qual-grid qual-grid--2">
+            <div class="qual-item" data-model="yolo11m" data-title="RGB · YOLOv11-M">
+              <div class="sprite-viewport">
+                <img id="qual-img-yolo11m" class="sprite-sheet" src="static/images/qualitative/heavy_night_lit_yolo11m.webp" alt="YOLOv11-M RGB detection" loading="lazy">
+              </div>
+              <div class="qual-label"><span>YOLOv11-M</span><span class="mod-pill mod-pill--rgb">RGB</span></div>
+            </div>
+            <div class="qual-item" data-model="yolo26m" data-title="RGB · YOLOv26-M">
+              <div class="sprite-viewport">
+                <img id="qual-img-yolo26m" class="sprite-sheet" src="static/images/qualitative/heavy_night_lit_yolo26m.webp" alt="YOLOv26-M RGB detection" loading="lazy">
+              </div>
+              <div class="qual-label"><span>YOLOv26-M</span><span class="mod-pill mod-pill--rgb">RGB</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 2: Event-only Models (3) -->
+        <div class="qual-group" data-group-modality="event">
+          <div class="qual-group-header">
+            <span class="mod-pill mod-pill--event">Event-only</span>
+            <h3 class="qual-group-title">Event-Based Detectors</h3>
+            <span class="qual-group-count">3 models</span>
+          </div>
+          <div class="qual-grid qual-grid--3">
+            <div class="qual-item" data-model="rvt_base" data-title="Event · RVT-Base">
+              <div class="sprite-viewport">
+                <img id="qual-img-rvt_base" class="sprite-sheet" src="static/images/qualitative/heavy_night_lit_rvt_base.webp" alt="RVT-Base Event detection" loading="lazy">
+              </div>
+              <div class="qual-label"><span>RVT-Base</span><span class="mod-pill mod-pill--event">Event</span></div>
+            </div>
+            <div class="qual-item" data-model="sast" data-title="Event · SAST-Base">
+              <div class="sprite-viewport">
+                <img id="qual-img-sast" class="sprite-sheet" src="static/images/qualitative/heavy_night_lit_sast.webp" alt="SAST-Base Event detection" loading="lazy">
+              </div>
+              <div class="qual-label"><span>SAST-Base</span><span class="mod-pill mod-pill--event">Event</span></div>
+            </div>
+            <div class="qual-item" data-model="evrt_detr" data-title="Event · EvRT-DETR">
+              <div class="sprite-viewport">
+                <img id="qual-img-evrt_detr" class="sprite-sheet" src="static/images/qualitative/heavy_night_lit_evrt_detr.webp" alt="EvRT-DETR Event detection" loading="lazy">
+              </div>
+              <div class="qual-label"><span>EvRT-DETR</span><span class="mod-pill mod-pill--event">Event</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 3: RGB+Event Fusion Models (5) -->
+        <div class="qual-group" data-group-modality="fusion">
+          <div class="qual-group-header">
+            <span class="mod-pill mod-pill--fusion">RGB+Event</span>
+            <h3 class="qual-group-title">Multimodal Fusion Detectors</h3>
+            <span class="qual-group-count">5 models</span>
+          </div>
+          <div class="qual-grid qual-grid--3">
+            <div class="qual-item" data-model="fpn" data-title="RGB+Event · RGB-EVS-FPN">
+              <div class="sprite-viewport">
+                <img id="qual-img-fpn" class="sprite-sheet" src="static/images/qualitative/heavy_night_lit_fpn.webp" alt="RGB-EVS-FPN fusion detection" loading="lazy">
+              </div>
+              <div class="qual-label"><span>RGB-EVS-FPN</span><span class="mod-pill mod-pill--fusion">Fusion</span></div>
+            </div>
+            <div class="qual-item" data-model="renet" data-title="RGB+Event · RENet">
+              <div class="sprite-viewport">
+                <img id="qual-img-renet" class="sprite-sheet" src="static/images/qualitative/heavy_night_lit_renet.webp" alt="RENet fusion detection" loading="lazy">
+              </div>
+              <div class="qual-label"><span>RENet</span><span class="mod-pill mod-pill--fusion">Fusion</span></div>
+            </div>
+            <div class="qual-item" data-model="sodformer" data-title="RGB+Event · SODFormer">
+              <div class="sprite-viewport">
+                <img id="qual-img-sodformer" class="sprite-sheet" src="static/images/qualitative/heavy_night_lit_sodformer.webp" alt="SODFormer fusion detection" loading="lazy">
+              </div>
+              <div class="qual-label"><span>SODFormer</span><span class="mod-pill mod-pill--fusion">Fusion</span></div>
+            </div>
+            <div class="qual-item" data-model="dagr" data-title="RGB+Event · DAGR">
+              <div class="sprite-viewport">
+                <img id="qual-img-dagr" class="sprite-sheet" src="static/images/qualitative/heavy_night_lit_dagr.webp" alt="DAGR fusion detection" loading="lazy">
+              </div>
+              <div class="qual-label"><span>DAGR</span><span class="mod-pill mod-pill--fusion">Fusion</span></div>
+            </div>
+            <div class="qual-item" data-model="faod" data-title="RGB+Event · FAOD-Base">
+              <div class="sprite-viewport">
+                <img id="qual-img-faod" class="sprite-sheet" src="static/images/qualitative/heavy_night_lit_faod.webp" alt="FAOD-Base fusion detection" loading="lazy">
+              </div>
+              <div class="qual-label"><span>FAOD-Base</span><span class="mod-pill mod-pill--fusion">Fusion</span></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="figure-caption" id="qual-note" style="text-align:center; margin-top:16px;">
+          Longda Highway · Heavy Night-Lit (<code>ld_night_08 / clip_0003</code>, 25 synchronized frames) — Event-based RVT &amp; SAST maintain tight localization under headlight glare.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. BIBTEX & LICENSE
+         =================================================================== -->
+    <section id="bibtex" class="section">
+      <div class="container">
+        <h2 class="section-title">BibTeX</h2>
+        <div class="bibtex-box">
+          <button id="copy-bibtex" class="copy-btn" type="button">Copy</button>
+          <!-- TODO: Update venue and year upon publication -->
+          <pre><code id="bibtex-code">@inproceedings{wang2027evhw,
+  title     = {EVHW: An RGB-Event Dataset and Benchmark for Roadside Highway Perception Across Lighting Conditions},
+  author    = {Wang, Haidong and Hu, Weipeng and Cai, Hengxing and Chen, Junzhou and Lin, Kaifeng and Li, Xiying and Xiong, Xiaogang and Zhong, Renxin},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2027}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>
+        <strong>EVHW</strong> — Paired Roadside RGB-Event Highway Perception Dataset &amp; Benchmark.
+      </p>
+      <p>
+        This website is built with pure static HTML/CSS/JS inspired by classic academic project pages (e.g., Nerfies).
+        Dataset and code release details will be linked above upon publication.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Enlarged Synchronized Inspection -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Model detection preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-title">Preview</span>
+        <button id="lightbox-close" class="lightbox-close" type="button">Close (Esc)</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" class="sprite-sheet" src="" alt="Enlarged detection result">
+      </div>
+      <div class="lightbox-controls">
+        <button id="lb-prev" class="transport-btn" type="button" aria-label="Previous frame">◀</button>
+        <button id="lb-play" class="transport-btn" type="button">▶ Play</button>
+        <button id="lb-next" class="transport-btn" type="button" aria-label="Next frame">▶</button>
+        <input id="lb-timeline" class="qual-timeline" type="range" min="0" max="24" value="10" aria-label="Scrub frame in preview">
+        <output id="lb-frame-readout" class="qual-frame-readout" for="lb-timeline">11 / 25 · #050</output>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
